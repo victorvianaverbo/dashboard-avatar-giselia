@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê Avatar · Gisélia Eirado</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--card:#141414;--border:#222;--text:#e5e5e5;--text-secondary:#888;
+  --green:#0E2920;--green-bright:#1DB954;--amber:#CCA016;--red:#e53935;
+  --radius:16px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,'SF Pro Display','Inter',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* ── HEADER ── */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,10,10,0.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);padding:0 32px;
+}
+.header-inner{
+  max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.header h1{font-size:15px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber)}
+.header h1 span{color:var(--text-secondary);font-weight:400;margin-left:8px;font-size:13px;letter-spacing:.5px}
+
+/* ── TABS ── */
+.tabs{
+  position:sticky;top:64px;z-index:99;
+  background:rgba(10,10,10,0.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs-inner{
+  max-width:1280px;margin:0 auto;display:flex;gap:0;padding:0 32px;
+}
+.tab-btn{
+  background:none;border:none;color:var(--text-secondary);font-size:12px;font-weight:500;
+  letter-spacing:1px;text-transform:uppercase;padding:14px 18px;cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .3s ease;white-space:nowrap;
+  font-family:inherit;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--amber);border-bottom-color:var(--amber)}
+
+/* ── MAIN ── */
+.main{max-width:1280px;margin:0 auto;padding:32px}
+.tab-content{display:none;animation:fadeUp .5s ease}
+.tab-content.active{display:block}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── CARDS ── */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;transition:border-color .3s ease,transform .25s ease;
+}
+.card:hover{border-color:#333;transform:translateY(-2px)}
+.card-header{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-secondary);
+  margin-bottom:16px;font-weight:500;
+}
+.card-title{font-size:22px;font-weight:600;margin-bottom:4px}
+.card-value{font-size:38px;font-weight:700;line-height:1.1}
+.card-sub{font-size:13px;color:var(--text-secondary);margin-top:4px}
+
+/* ── SUMMARY CARDS ── */
+.summary-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px;
+}
+.summary-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;text-align:center;transition:all .3s ease;position:relative;overflow:hidden;
+}
+.summary-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green-bright),var(--amber));opacity:0;
+  transition:opacity .3s ease;
+}
+.summary-card:hover::before{opacity:1}
+.summary-card:hover{border-color:#333;transform:translateY(-2px)}
+.summary-card .value{font-size:32px;font-weight:700;color:var(--amber);line-height:1.2}
+.summary-card .label{font-size:12px;color:var(--text-secondary);margin-top:6px;text-transform:uppercase;letter-spacing:.8px;line-height:1.4}
+
+/* ── SECTION ── */
+.section{margin-bottom:32px}
+.section-title{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);
+  margin-bottom:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+
+/* ── GRID LAYOUTS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* ── BAR CHART ── */
+.bar-chart{display:flex;flex-direction:column;gap:14px}
+.bar-item{display:flex;flex-direction:column;gap:4px}
+.bar-label{
+  display:flex;justify-content:space-between;font-size:13px;
+}
+.bar-label span:first-child{color:var(--text)}
+.bar-label span:last-child{color:var(--amber);font-weight:600}
+.bar-track{
+  height:28px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden;position:relative;
+}
+.bar-fill{
+  height:100%;border-radius:6px;transition:width 1s cubic-bezier(.22,1,.36,1);
+  width:0;
+}
+.bar-fill.green{background:linear-gradient(90deg,var(--green),var(--green-bright))}
+.bar-fill.amber{background:linear-gradient(90deg,#8B6914,var(--amber))}
+.bar-fill.red{background:linear-gradient(90deg,#8B1A1A,var(--red))}
+
+/* ── DONUT CHART ── */
+.donut-container{display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-content:center}
+.donut{
+  width:200px;height:200px;border-radius:50%;position:relative;
+  transition:transform .3s ease;
+}
+.donut:hover{transform:scale(1.03)}
+.donut-hole{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:120px;height:120px;border-radius:50%;background:var(--card);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+.donut-hole .value{font-size:24px;font-weight:700;color:var(--amber)}
+.donut-hole .label{font-size:10px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px}
+.donut-legend{display:flex;flex-direction:column;gap:10px}
+.legend-item{display:flex;align-items:center;gap:10px;font-size:13px}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* ── INSIGHT CARD ── */
+.insight-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;position:relative;overflow:hidden;transition:all .3s ease;
+}
+.insight-card:hover{border-color:#333;transform:translateY(-2px)}
+.insight-card .icon{font-size:28px;margin-bottom:12px}
+.insight-card h3{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--amber)}
+.insight-card p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.insight-card .highlight{color:var(--amber);font-weight:600}
+.insight-card .highlight-green{color:var(--green-bright);font-weight:600}
+
+/* ── QUOTES ── */
+.quotes-scroll{
+  max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;
+  padding-right:8px;
+}
+.quotes-scroll::-webkit-scrollbar{width:4px}
+.quotes-scroll::-webkit-scrollbar-track{background:transparent}
+.quotes-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.quote-item{
+  background:rgba(255,255,255,0.03);border-left:3px solid var(--amber);
+  padding:16px 20px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-size:14px;font-style:italic;color:var(--text-secondary);line-height:1.6;
+  transition:all .3s ease;
+}
+.quote-item:hover{background:rgba(255,255,255,0.06);border-left-color:var(--green-bright);color:var(--text)}
+
+/* ── WORD CLOUD ── */
+.word-cloud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:20px 0}
+.word-tag{
+  padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;
+  background:rgba(204,160,22,0.08);border:1px solid rgba(204,160,22,0.15);
+  color:var(--amber);transition:all .3s ease;cursor:default;
+}
+.word-tag:hover{background:rgba(204,160,22,0.15);transform:scale(1.05)}
+.word-tag.large{font-size:18px;padding:8px 18px}
+.word-tag.medium{font-size:15px}
+.word-tag.negative{background:rgba(229,57,53,0.08);border-color:rgba(229,57,53,0.15);color:var(--red)}
+.word-tag.positive{background:rgba(29,185,84,0.08);border-color:rgba(29,185,84,0.15);color:var(--green-bright)}
+
+/* ── SEGMENT CARDS ── */
+.segment-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;position:relative;overflow:hidden;transition:all .3s ease;
+}
+.segment-card:hover{border-color:#333;transform:translateY(-3px)}
+.segment-card .segment-bar{
+  position:absolute;top:0;left:0;right:0;height:4px;
+}
+.segment-card h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.segment-card .pct{font-size:28px;font-weight:700;color:var(--amber);margin-bottom:12px}
+.segment-card p{font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:8px}
+.segment-card .tag{
+  display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500;
+  margin-right:6px;margin-bottom:4px;
+}
+
+/* ── SPLIT SCREEN ── */
+.split-screen{display:grid;grid-template-columns:1fr 1fr;gap:24px;min-height:500px}
+.split-panel{
+  border-radius:var(--radius);padding:36px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;
+}
+.split-panel.perfect{
+  background:linear-gradient(160deg,rgba(14,41,32,0.6),rgba(10,10,10,0.9));
+  border:1px solid rgba(29,185,84,0.2);
+}
+.split-panel.nightmare{
+  background:linear-gradient(160deg,rgba(80,10,10,0.5),rgba(10,10,10,0.9));
+  border:1px solid rgba(229,57,53,0.2);
+}
+.split-panel .glow{
+  position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;
+  filter:blur(80px);opacity:.25;pointer-events:none;
+}
+.split-panel.perfect .glow{background:var(--green-bright)}
+.split-panel.nightmare .glow{background:var(--red)}
+.split-panel h3{
+  font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-weight:600;
+}
+.split-panel.perfect h3{color:var(--green-bright)}
+.split-panel.nightmare h3{color:var(--red)}
+.split-panel .story{
+  font-size:15px;line-height:1.9;color:var(--text-secondary);position:relative;z-index:1;
+}
+.split-panel .story em{color:var(--text);font-style:normal;font-weight:500}
+
+/* ── CONTRADICTION CARDS ── */
+.contradiction{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;text-align:center;transition:all .3s ease;
+}
+.contradiction:hover{border-color:var(--amber);transform:translateY(-2px)}
+.contradiction p{font-size:14px;line-height:1.6;color:var(--text-secondary)}
+.contradiction .num{color:var(--amber);font-weight:700}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;padding:40px 32px;font-size:12px;color:var(--text-secondary);
+  border-top:1px solid var(--border);letter-spacing:.5px;margin-top:40px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .grid-4{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr}
+  .split-screen{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .main{padding:20px 16px}
+  .header{padding:0 16px}
+  .tabs-inner{padding:0 16px}
+  .grid-2{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:1fr 1fr}
+  .tab-btn{padding:12px 12px;font-size:11px}
+  .card{padding:20px}
+  .donut-container{flex-direction:column}
+}
+@media(max-width:480px){
+  .summary-grid{grid-template-columns:1fr}
+  .header-inner{flex-direction:column;height:auto;padding:12px 0;gap:2px}
+  .header h1{font-size:13px}
+}
+
+/* ── ANIMATED ENTRANCE ── */
+.animate-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.animate-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <h1>Dossi&ecirc; Avatar &middot; Gis&eacute;lia Eirado<span>842 respostas &middot; Abril 2026</span></h1>
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="visao">Vis&atilde;o Geral</button>
+    <button class="tab-btn" data-tab="dores">An&aacute;lise de Dores</button>
+    <button class="tab-btn" data-tab="desejos">Desejos e Motiva&ccedil;&otilde;es</button>
+    <button class="tab-btn" data-tab="comportamento">Comportamento</button>
+    <button class="tab-btn" data-tab="insights">Insights Ocultos</button>
+    <button class="tab-btn" data-tab="psicografica">An&aacute;lise Psicogr&aacute;fica</button>
+    <button class="tab-btn" data-tab="dia">Dia Perfeito &times; Pesadelo</button>
+    <button class="tab-btn" data-tab="trafego">Tracking Ads</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ═══════════════════════════════════════════ TAB 1: VISAO GERAL ═══════════════════════════════════════════ -->
+<div class="tab-content active" id="tab-visao">
+
+  <div class="summary-grid">
+    <div class="summary-card"><div class="value">842</div><div class="label">Respostas</div></div>
+    <div class="summary-card"><div class="value">61,2%</div><div class="label">Feminino</div></div>
+    <div class="summary-card"><div class="value">74%</div><div class="label">Com 45+ anos</div></div>
+    <div class="summary-card"><div class="value">89,2%</div><div class="label">Acreditam em mudan&ccedil;a</div></div>
+    <div class="summary-card"><div class="value">46,2%</div><div class="label">Dor #1: Desinteresse</div></div>
+  </div>
+
+  <div class="grid-2">
+    <!-- G&ecirc;nero -->
+    <div class="card">
+      <div class="card-header">G&ecirc;nero</div>
+      <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar-label"><span>Feminino</span><span>515 (61,2%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="61.2"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Masculino</span><span>320 (38%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="38"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Prefiro n&atilde;o informar</span><span>7 (0,8%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="0.8"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faixa Et&aacute;ria -->
+    <div class="card">
+      <div class="card-header">Faixa Et&aacute;ria</div>
+      <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar-label"><span>45&ndash;54 anos</span><span>337 (40%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="40"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>55+ anos</span><span>284 (33,7%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="33.7"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>35&ndash;44 anos</span><span>157 (18,6%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="18.6"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>25&ndash;34 anos</span><span>52 (6,2%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="6.2"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>At&eacute; 24 anos</span><span>12 (1,4%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="1.4"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Identidade -->
+    <div class="card">
+      <div class="card-header">Identidade (onde atua)</div>
+      <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar-label"><span>Fundamental</span><span>391 (46,4%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="46.4"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>M&eacute;dio</span><span>356 (42,3%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="42.3"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Outro</span><span>59 (7%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="7"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Estudante</span><span>36 (4,3%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="4.3"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Educa&ccedil;&atilde;o -->
+    <div class="card">
+      <div class="card-header">O que mais quer aprender</div>
+      <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar-label"><span>Estrat&eacute;gias did&aacute;ticas</span><span>631 (74,9%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="74.9"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Conte&uacute;do</span><span>106 (12,6%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="12.6"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Tecnologia</span><span>105 (12,5%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="12.5"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ TAB 2: DORES ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-dores">
+
+  <div class="section">
+    <div class="section-title">Principal dor relatada</div>
+    <div class="card">
+      <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar-label"><span>Desinteresse dos alunos</span><span>389 (46,2%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="46.2"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Defasagem de conte&uacute;do</span><span>186 (22,1%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="22.1"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Indisciplina / conversa</span><span>136 (16,2%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="16.2"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>N&atilde;o conseguir conectar</span><span>101 (12%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="12"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Alunos nas telas</span><span>30 (3,6%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="3.6"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">An&aacute;lise cruzada</div>
+    <div class="grid-3">
+      <div class="insight-card">
+        <h3>Dor &times; Estrat&eacute;gia</h3>
+        <p>Professores <span class="highlight">tradicionais</span> relatam desinteresse em <span class="highlight">49%</span> dos casos.</p>
+        <p style="margin-top:8px">Professores <span class="highlight">mistos</span> relatam desinteresse em <span class="highlight">45,2%</span> dos casos.</p>
+        <p style="margin-top:12px;font-size:12px;color:var(--text-secondary)">Mudar o m&eacute;todo sozinho n&atilde;o resolve &mdash; a dor persiste.</p>
+      </div>
+      <div class="insight-card">
+        <h3>Dor &times; Idade</h3>
+        <p><span class="highlight">35&ndash;44 anos</span> tem a maior % de desinteresse: <span class="highlight">55%</span></p>
+        <p style="margin-top:8px"><span class="highlight">55+ anos</span> tem a menor: <span class="highlight">41%</span></p>
+        <p style="margin-top:12px;font-size:12px;color:var(--text-secondary)">Os mais jovens sentem mais &mdash; ou os mais velhos j&aacute; aceitaram?</p>
+      </div>
+      <div class="insight-card">
+        <h3>O Perfil dos C&eacute;ticos</h3>
+        <p><span class="highlight">91 professores (10,8%)</span> n&atilde;o acreditam em mudan&ccedil;a.</p>
+        <p style="margin-top:8px">Dor #1: <span class="highlight">defasagem (40,7%)</span></p>
+        <p style="margin-top:4px"><span class="highlight">58,2%</span> j&aacute; usam m&eacute;todos mistos.</p>
+        <p style="margin-top:12px;font-size:12px;color:var(--text-secondary)">Tentaram, n&atilde;o funcionou, desistiram.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ TAB 3: DESEJOS ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-desejos">
+
+  <div class="section">
+    <div class="section-title">O que mais desejam</div>
+    <div class="card">
+      <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar-label"><span>Estrat&eacute;gias de ensino</span><span>372 (44,2%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="44.2"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Alunos engajados</span><span>244 (29%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="29"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Melhores resultados</span><span>129 (15,3%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="15.3"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Prazer em ensinar</span><span>60 (7,1%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="7.1"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Reconhecimento</span><span>37 (4,4%)</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="4.4"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Insights</div>
+    <div class="grid-3">
+      <div class="insight-card">
+        <h3>O dado mais revelador</h3>
+        <p><span class="highlight">7,1%</span> admitiram que <em>perderam o prazer em ensinar</em>.</p>
+        <p style="margin-top:10px;font-size:12px;color:var(--text-secondary)">60 professores que n&atilde;o querem estrat&eacute;gia, nem resultado &mdash; querem sentir de novo.</p>
+      </div>
+      <div class="insight-card">
+        <h3>Reconhecimento</h3>
+        <p><span class="highlight">37 professores</span> (maioria mulheres 45&ndash;54) querem que algu&eacute;m <em>veja</em> o trabalho deles.</p>
+        <p style="margin-top:10px;font-size:12px;color:var(--text-secondary)">N&atilde;o pedem m&eacute;todo. Pedem visibilidade.</p>
+      </div>
+      <div class="insight-card">
+        <h3>Crentes vs C&eacute;ticos</h3>
+        <p><span class="highlight-green">Sim (89,2%)</span> &rarr; querem estrat&eacute;gias: <span class="highlight">43,9%</span></p>
+        <p style="margin-top:4px"><span style="color:var(--red);font-weight:600">N&atilde;o (10,8%)</span> &rarr; querem estrat&eacute;gias: <span class="highlight">46,2%</span></p>
+        <p style="margin-top:12px;font-size:12px;color:var(--text-secondary)">At&eacute; os c&eacute;ticos querem aprender. Eles n&atilde;o desistiram de melhorar &mdash; desistiram de acreditar que vai funcionar.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ TAB 4: COMPORTAMENTO ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-comportamento">
+
+  <div class="section">
+    <div class="section-title">Estrat&eacute;gias utilizadas</div>
+    <div class="card">
+      <div class="bar-chart">
+        <div class="bar-item">
+          <div class="bar-label"><span>De tudo um pouco</span><span>429 (51%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="51"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>S&oacute; tradicional</span><span>303 (36%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="36"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Quadros interativos</span><span>42 (5%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="5"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Outra</span><span>38 (4,5%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="4.5"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Videoaulas</span><span>22 (2,6%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="2.6"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Lab de matem&aacute;tica</span><span>8 (1%)</span></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="1"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card" style="border-left:3px solid var(--amber);padding:32px">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:12px;color:var(--amber)">O Insight Central</h3>
+      <p style="font-size:15px;line-height:1.8;color:var(--text-secondary)">
+        <span style="color:var(--amber);font-weight:600">51%</span> tentam de tudo mas nada funciona.
+        <span style="color:var(--amber);font-weight:600">36%</span> s&oacute; conhecem o tradicional.
+        Ambos compartilham a mesma dor: <span style="color:var(--text);font-weight:600">desinteresse</span>.
+      </p>
+      <p style="font-size:13px;color:var(--text-secondary);margin-top:12px">O problema n&atilde;o &eacute; falta de variedade &mdash; &eacute; falta de <em>estrat&eacute;gia que funcione de verdade</em>.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ TAB 5: INSIGHTS OCULTOS ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-insights">
+
+  <div class="section">
+    <div class="section-title">An&aacute;lise de sentimento &mdash; campo &ldquo;palavra&rdquo;</div>
+    <div class="card">
+      <div class="donut-container">
+        <div class="donut" style="background:conic-gradient(var(--red) 0deg 159.12deg, var(--green-bright) 159.12deg 200.88deg, #666 200.88deg 213.48deg, #333 213.48deg 360deg)">
+          <div class="donut-hole">
+            <div class="value">842</div>
+            <div class="label">Respostas</div>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Negativas &mdash; 44,2%</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--green-bright)"></div>Positivas &mdash; 11,6%</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#666"></div>Neutras &mdash; 3,5%</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#333"></div>Outras &mdash; 40,7%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Palavras mais citadas</div>
+    <div class="card">
+      <div class="word-cloud">
+        <span class="word-tag large negative">desinteresse (70)</span>
+        <span class="word-tag large negative">des&acirc;nimo (40)</span>
+        <span class="word-tag medium negative">frustra&ccedil;&atilde;o (33)</span>
+        <span class="word-tag medium negative">decep&ccedil;&atilde;o (29)</span>
+        <span class="word-tag medium positive">esperan&ccedil;a (23)</span>
+        <span class="word-tag negative">tristeza (22)</span>
+        <span class="word-tag">desafio (21)</span>
+        <span class="word-tag negative">desmotiva&ccedil;&atilde;o (19)</span>
+        <span class="word-tag negative">cansa&ccedil;o (11)</span>
+        <span class="word-tag negative">desespero (10)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Frases de Ouro</div>
+    <div class="card">
+      <div class="quotes-scroll">
+        <div class="quote-item">&ldquo;Gostaria de ter uma m&aacute;gica de como fazer esses alunos aprender.&rdquo;</div>
+        <div class="quote-item">&ldquo;&Agrave;s vezes me d&aacute; vontade de desistir.&rdquo;</div>
+        <div class="quote-item">&ldquo;Sinto que eles entendem, mas esquecem de tudo na pr&aacute;tica.&rdquo;</div>
+        <div class="quote-item">&ldquo;Qual a receita m&aacute;gica pra inverter essa situa&ccedil;&atilde;o?&rdquo;</div>
+        <div class="quote-item">&ldquo;J&aacute; pedi ajuda &agrave; supervis&atilde;o e nada.&rdquo;</div>
+        <div class="quote-item">&ldquo;Quando preparo atividades l&uacute;dicas, toma todo meu tempo.&rdquo;</div>
+        <div class="quote-item">&ldquo;Existe uma forma al&eacute;m do l&uacute;dico para trazer de volta o interesse?&rdquo;</div>
+        <div class="quote-item">&ldquo;Como dar aos meus alunos uma chance maior de serem melhores aprendizes do que eu.&rdquo;</div>
+        <div class="quote-item">&ldquo;Diminu&iacute;ram a carga hor&aacute;ria e colocaram eletivas &mdash; depois cobram resultado.&rdquo;</div>
+        <div class="quote-item">&ldquo;O aluno perdeu a capacidade de sentar e tentar resolver uma atividade.&rdquo;</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Contradi&ccedil;&otilde;es Reveladoras</div>
+    <div class="grid-3">
+      <div class="contradiction">
+        <p><span class="num">89%</span> acreditam em mudan&ccedil;a, mas <span class="num">44%</span> descrevem o que sentem com palavras negativas.</p>
+      </div>
+      <div class="contradiction">
+        <p><span class="num">51%</span> usam m&eacute;todos variados, mas a dor #1 continua sendo <span class="num">desinteresse</span>.</p>
+      </div>
+      <div class="contradiction">
+        <p><span class="num">46,2%</span> dos c&eacute;ticos querem estrat&eacute;gias &mdash; at&eacute; quem n&atilde;o acredita est&aacute; buscando.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ TAB 6: PSICOGRAFICA ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-psicografica">
+
+  <div class="section">
+    <div class="section-title">Segmentos psicogr&aacute;ficos</div>
+    <div class="grid-2">
+
+      <!-- Guerreira -->
+      <div class="segment-card">
+        <div class="segment-bar" style="background:linear-gradient(90deg,var(--amber),#e8b800)"></div>
+        <div class="pct">51%</div>
+        <h3>A Guerreira Frustrada</h3>
+        <p>Usa de tudo um pouco. Gasta horas preparando material. Retorno desproporcional ao esfor&ccedil;o.</p>
+        <p>
+          <span class="tag" style="background:rgba(204,160,22,0.12);color:var(--amber)">Dor: desinteresse</span>
+          <span class="tag" style="background:rgba(29,185,84,0.12);color:var(--green-bright)">Desejo: estrat&eacute;gias</span>
+        </p>
+        <p>
+          <span class="tag" style="background:rgba(229,57,53,0.12);color:var(--red)">Palavra: frustra&ccedil;&atilde;o</span>
+          <span class="tag" style="background:rgba(255,255,255,0.06);color:var(--text-secondary)">45&ndash;54, feminina, fundamental</span>
+        </p>
+      </div>
+
+      <!-- Tradicionalista -->
+      <div class="segment-card">
+        <div class="segment-bar" style="background:linear-gradient(90deg,#555,#888)"></div>
+        <div class="pct">36%</div>
+        <h3>O Tradicionalista Perdido</h3>
+        <p>S&oacute; conhece quadro + exposi&ccedil;&atilde;o. Falta de repert&oacute;rio, n&atilde;o pregui&ccedil;a.</p>
+        <p>
+          <span class="tag" style="background:rgba(204,160,22,0.12);color:var(--amber)">Dor: desinteresse (49%)</span>
+          <span class="tag" style="background:rgba(29,185,84,0.12);color:var(--green-bright)">Desejo: estrat&eacute;gias novas</span>
+        </p>
+        <p>
+          <span class="tag" style="background:rgba(229,57,53,0.12);color:var(--red)">Palavra: des&acirc;nimo</span>
+          <span class="tag" style="background:rgba(255,255,255,0.06);color:var(--text-secondary)">55+, mais masculino</span>
+        </p>
+      </div>
+
+      <!-- C&eacute;tico -->
+      <div class="segment-card">
+        <div class="segment-bar" style="background:linear-gradient(90deg,var(--red),#ff5252)"></div>
+        <div class="pct">10,8%</div>
+        <h3>O C&eacute;tico Queimado</h3>
+        <p>N&atilde;o acredita mais. <span style="color:var(--amber);font-weight:600">58,2%</span> j&aacute; usam m&eacute;todos mistos &mdash; tentaram e desistiram.</p>
+        <p>
+          <span class="tag" style="background:rgba(204,160,22,0.12);color:var(--amber)">Dor: defasagem (40,7%)</span>
+        </p>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:4px">Mais dif&iacute;cil de converter, mais poderoso se convencido.</p>
+      </div>
+
+      <!-- Novato -->
+      <div class="segment-card">
+        <div class="segment-bar" style="background:linear-gradient(90deg,var(--green-bright),#4ae08a)"></div>
+        <div class="pct">7,6%</div>
+        <h3>O Novato Idealista</h3>
+        <p>At&eacute; 34 anos. Estudante ou in&iacute;cio de carreira. Palavra: &ldquo;desafio&rdquo; (n&atilde;o &ldquo;frustra&ccedil;&atilde;o&rdquo;).</p>
+        <p>
+          <span class="tag" style="background:rgba(29,185,84,0.12);color:var(--green-bright)">Ainda tem energia</span>
+        </p>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:4px">Precisa ser protegido do cinismo.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ TAB 7: DIA PERFEITO x PESADELO ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-dia">
+
+  <div class="split-screen">
+
+    <!-- Dia Perfeito -->
+    <div class="split-panel perfect">
+      <div class="glow"></div>
+      <h3>O Dia Perfeito</h3>
+      <div class="story">
+        <em>Marcela entra na sala e os alunos est&atilde;o esperando.</em> N&atilde;o no celular &mdash; esperando <em>ela</em>. Ela prop&otilde;e uma atividade de Produtos Not&aacute;veis e, em vez do sil&ecirc;ncio habitual, ouve: <em>&ldquo;Professora, mas e se a gente fizer assim?&rdquo;</em>
+        <br><br>
+        Os alunos discutem entre si. Constroem hip&oacute;teses. Erram e tentam de novo. <em>Um aluno que nunca participava pede pra ir ao quadro.</em>
+        <br><br>
+        No final da aula, outro diz: <em>&ldquo;P&ocirc;, isso &eacute; at&eacute; legal.&rdquo;</em>
+        <br><br>
+        Marcela volta pra casa e, pela primeira vez em anos, <em>n&atilde;o se sente exausta &mdash; se sente viva</em>.
+      </div>
+    </div>
+
+    <!-- Pesadelo -->
+    <div class="split-panel nightmare">
+      <div class="glow"></div>
+      <h3>O Pesadelo Recorrente</h3>
+      <div class="story">
+        <em>Marcela abre a porta da sala e encontra o de sempre:</em> metade no celular, um grupo conversando alto, tr&ecirc;s dormindo. Ela explica An&aacute;lise Combinat&oacute;ria com entusiasmo ensaiado. Ningu&eacute;m anota. Ningu&eacute;m pergunta.
+        <br><br>
+        O diretor passa na porta e nem olha. Ela aplica a prova &mdash; <em>m&eacute;dia 3,2</em>. O pai de um aluno reclama que ela &eacute; &ldquo;muito dif&iacute;cil&rdquo;. A coordena&ccedil;&atilde;o sugere <em>&ldquo;facilitar&rdquo;</em>.
+        <br><br>
+        Marcela volta pra casa, olha pra pilha de provas pra corrigir, e pensa: <em>&ldquo;Mais 12 anos at&eacute; a aposentadoria.&rdquo;</em>
+        <br><br>
+        A IA come&ccedil;a a dar aulas no YouTube. Um aluno diz que aprende mais com o ChatGPT. Marcela engole seco e pergunta a si mesma: <em>&ldquo;Pra que eu estou aqui?&rdquo;</em>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ TAB 8: TRACKING ADS ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-trafego">
+
+  <!-- Summary Cards -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="value">930</div>
+      <div class="label">Cadastros &Uacute;nicos no Banco</div>
+    </div>
+    <div class="summary-card">
+      <div class="value">R$4,10</div>
+      <div class="label">CPL Real</div>
+    </div>
+    <div class="summary-card">
+      <div class="value">R$3.814</div>
+      <div class="label">Investimento Total</div>
+    </div>
+    <div class="summary-card">
+      <div class="value">19 dias</div>
+      <div class="label">27/mar &mdash; 14/abr</div>
+    </div>
+  </div>
+
+  <!-- Campanhas Table -->
+  <div class="section">
+    <h2 class="section-title">Campanhas &mdash; M&eacute;tricas Reais</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:rgba(204,160,22,0.08);text-align:left">
+            <th style="padding:14px 18px;font-weight:600;color:var(--amber);letter-spacing:1px;text-transform:uppercase;font-size:11px">Campanha</th>
+            <th style="padding:14px 18px;font-weight:600;color:var(--amber);letter-spacing:1px;text-transform:uppercase;font-size:11px;text-align:right">Leads Meta</th>
+            <th style="padding:14px 18px;font-weight:600;color:var(--amber);letter-spacing:1px;text-transform:uppercase;font-size:11px;text-align:right">CPL</th>
+            <th style="padding:14px 18px;font-weight:600;color:var(--amber);letter-spacing:1px;text-transform:uppercase;font-size:11px;text-align:right">Gasto</th>
+            <th style="padding:14px 18px;font-weight:600;color:var(--amber);letter-spacing:1px;text-transform:uppercase;font-size:11px;text-align:right">% Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--border)">
+            <td style="padding:14px 18px">CBO | Est&aacute;tico | Escala</td>
+            <td style="padding:14px 18px;text-align:right;font-weight:600">534</td>
+            <td style="padding:14px 18px;text-align:right;color:var(--green-bright)">R$3,73</td>
+            <td style="padding:14px 18px;text-align:right">R$1.991,89</td>
+            <td style="padding:14px 18px;text-align:right;color:var(--text-secondary)">52%</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border)">
+            <td style="padding:14px 18px">CBO | Est&aacute;tico | Original</td>
+            <td style="padding:14px 18px;text-align:right;font-weight:600">225</td>
+            <td style="padding:14px 18px;text-align:right">R$4,75</td>
+            <td style="padding:14px 18px;text-align:right">R$1.069,23</td>
+            <td style="padding:14px 18px;text-align:right;color:var(--text-secondary)">28%</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border)">
+            <td style="padding:14px 18px">CBO | V&iacute;deo</td>
+            <td style="padding:14px 18px;text-align:right;font-weight:600">117</td>
+            <td style="padding:14px 18px;text-align:right">R$4,01</td>
+            <td style="padding:14px 18px;text-align:right">R$469,54</td>
+            <td style="padding:14px 18px;text-align:right;color:var(--text-secondary)">12%</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border)">
+            <td style="padding:14px 18px">CBO | Est&aacute;tico | Ajuste</td>
+            <td style="padding:14px 18px;text-align:right;font-weight:600">89</td>
+            <td style="padding:14px 18px;text-align:right;color:var(--green-bright)">R$3,19</td>
+            <td style="padding:14px 18px;text-align:right">R$283,94</td>
+            <td style="padding:14px 18px;text-align:right;color:var(--text-secondary)">7%</td>
+          </tr>
+          <tr style="border-top:2px solid var(--amber);background:rgba(204,160,22,0.04)">
+            <td style="padding:16px 18px;font-weight:700">TOTAL</td>
+            <td style="padding:16px 18px;text-align:right;font-weight:700">965</td>
+            <td style="padding:16px 18px;text-align:right;font-weight:700;color:var(--amber)">R$4,10*</td>
+            <td style="padding:16px 18px;text-align:right;font-weight:700">R$3.814,60</td>
+            <td style="padding:16px 18px;text-align:right;font-weight:700">100%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding:12px 18px;font-size:11px;color:var(--text-secondary);background:rgba(255,255,255,0.02);border-top:1px solid var(--border)">
+        *CPL Real calculado sobre <strong style="color:var(--amber)">930 leads &uacute;nicos no banco</strong> (Meta reportou 965 pelo pixel &mdash; diferen&ccedil;a de atribui&ccedil;&atilde;o).
+      </div>
+    </div>
+  </div>
+
+  <!-- Distribuição Demográfica + Sexo -->
+  <div class="grid-2" style="margin-bottom:32px">
+    <div class="card">
+      <div class="card-header">Distribui&ccedil;&atilde;o por Idade</div>
+      <div class="bar-chart">
+        <div class="bar-item"><div class="bar-label"><span>45 &agrave; 54</span><span>337 (40,0%)</span></div><div class="bar-track"><div class="bar-fill amber" data-width="100"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>55+</span><span>284 (33,7%)</span></div><div class="bar-track"><div class="bar-fill amber" data-width="84"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>35 &agrave; 44</span><span>157 (18,6%)</span></div><div class="bar-track"><div class="bar-fill amber" data-width="47"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>25 &agrave; 34</span><span>52 (6,2%)</span></div><div class="bar-track"><div class="bar-fill amber" data-width="15"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>At&eacute; 24</span><span>12 (1,4%)</span></div><div class="bar-track"><div class="bar-fill amber" data-width="4"></div></div></div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--text-secondary)">
+        <span style="color:var(--amber);font-weight:600">74%</span> dos leads t&ecirc;m 45+ anos &mdash; avatar alinhado.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Distribui&ccedil;&atilde;o por G&ecirc;nero</div>
+      <div class="bar-chart">
+        <div class="bar-item"><div class="bar-label"><span>Feminino</span><span>515 (61,2%)</span></div><div class="bar-track"><div class="bar-fill amber" data-width="100"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Masculino</span><span>320 (38,0%)</span></div><div class="bar-track"><div class="bar-fill green" data-width="62"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Prefere n&atilde;o informar</span><span>7 (0,8%)</span></div><div class="bar-track"><div class="bar-fill green" data-width="2"></div></div></div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--text-secondary)">
+        Predomin&acirc;ncia feminina &mdash; alinhada com o perfil docente em matem&aacute;tica no Brasil.
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Anúncios -->
+  <div class="section">
+    <h2 class="section-title">Top An&uacute;ncios (consolidados)</h2>
+    <div class="grid-2">
+
+      <div class="card" style="border-color:rgba(29,185,84,0.3)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:20px;font-weight:700;color:var(--green-bright)">AD5 &middot; Vencedor</div>
+            <div style="font-size:11px;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-top:2px">Est&aacute;tico &middot; Escala</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:700;color:var(--amber)">389</div>
+            <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px">leads</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px">
+          <div><span style="color:var(--text-secondary)">CPL: </span><strong style="color:var(--green-bright)">R$3,58</strong></div>
+          <div><span style="color:var(--text-secondary)">Gasto: </span><strong>R$1.393</strong></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-secondary)">
+          Convers&atilde;o: <span style="color:var(--green-bright)">Acima da m&eacute;dia</span> &middot; 42% dos leads v&ecirc;m deste an&uacute;ncio.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:20px;font-weight:700">AD7</div>
+            <div style="font-size:11px;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-top:2px">Est&aacute;tico</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:700;color:var(--amber)">161</div>
+            <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px">leads</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px">
+          <div><span style="color:var(--text-secondary)">CPL: </span><strong>R$4,74</strong></div>
+          <div><span style="color:var(--text-secondary)">Gasto: </span><strong>R$764</strong></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-secondary)">
+          Engajamento e Convers&atilde;o <span style="color:var(--green-bright)">Acima da m&eacute;dia</span>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:20px;font-weight:700">AD9</div>
+            <div style="font-size:11px;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-top:2px">Est&aacute;tico</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:700;color:var(--amber)">132</div>
+            <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px">leads</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px">
+          <div><span style="color:var(--text-secondary)">CPL: </span><strong>R$4,38</strong></div>
+          <div><span style="color:var(--text-secondary)">Gasto: </span><strong>R$579</strong></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-secondary)">
+          Engajamento <span style="color:var(--green-bright)">Acima</span> &middot; Convers&atilde;o <span style="color:var(--green-bright)">Acima</span>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:20px;font-weight:700">AD4</div>
+            <div style="font-size:11px;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-top:2px">Est&aacute;tico</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:700;color:var(--amber)">69</div>
+            <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px">leads</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px">
+          <div><span style="color:var(--text-secondary)">CPL: </span><strong style="color:var(--green-bright)">R$3,33</strong></div>
+          <div><span style="color:var(--text-secondary)">Gasto: </span><strong>R$230</strong></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-secondary)">
+          Convers&atilde;o <span style="color:var(--green-bright)">Acima da m&eacute;dia</span>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:20px;font-weight:700">AD16</div>
+            <div style="font-size:11px;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-top:2px">V&iacute;deo</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:700;color:var(--amber)">60</div>
+            <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px">leads</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px">
+          <div><span style="color:var(--text-secondary)">CPL: </span><strong>R$4,15</strong></div>
+          <div><span style="color:var(--text-secondary)">Gasto: </span><strong>R$249</strong></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-secondary)">
+          Engajamento <span style="color:var(--green-bright)">Acima</span> &middot; Convers&atilde;o <span style="color:var(--green-bright)">Acima</span>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <div style="font-size:20px;font-weight:700">AD2</div>
+            <div style="font-size:11px;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-top:2px">Est&aacute;tico</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:700;color:var(--amber)">44</div>
+            <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px">leads</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px">
+          <div><span style="color:var(--text-secondary)">CPL: </span><strong style="color:var(--green-bright)">R$3,40</strong></div>
+          <div><span style="color:var(--text-secondary)">Gasto: </span><strong>R$149</strong></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-secondary)">
+          Convers&atilde;o <span style="color:var(--green-bright)">Acima da m&eacute;dia</span>.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Leads por Dia -->
+  <div class="section">
+    <h2 class="section-title">Cadastros Reais por Dia &mdash; Supabase</h2>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(18,1fr);gap:6px;padding:8px 0;align-items:end">
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:6%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">10</div><div style="font-size:10px;color:var(--text-secondary)">27/3</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:14%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">22</div><div style="font-size:10px;color:var(--text-secondary)">28/3</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:13%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">21</div><div style="font-size:10px;color:var(--text-secondary)">29/3</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:100%;background:linear-gradient(180deg,var(--green-bright),var(--green));border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px;color:var(--green-bright)">158</div><div style="font-size:10px;color:var(--text-secondary)">30/3</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:89%;background:linear-gradient(180deg,var(--green-bright),var(--green));border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px;color:var(--green-bright)">141</div><div style="font-size:10px;color:var(--text-secondary)">31/3</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:82%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">130</div><div style="font-size:10px;color:var(--text-secondary)">1/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:82%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">129</div><div style="font-size:10px;color:var(--text-secondary)">2/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:41%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">64</div><div style="font-size:10px;color:var(--text-secondary)">3/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:58%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">92</div><div style="font-size:10px;color:var(--text-secondary)">4/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:41%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">65</div><div style="font-size:10px;color:var(--text-secondary)">5/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:42%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">66</div><div style="font-size:10px;color:var(--text-secondary)">6/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:61%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">96</div><div style="font-size:10px;color:var(--text-secondary)">7/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:25%;background:linear-gradient(180deg,var(--amber),#8B6914);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px">39</div><div style="font-size:10px;color:var(--text-secondary)">8/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:1%;background:rgba(255,255,255,0.1);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px;color:var(--text-secondary)">1</div><div style="font-size:10px;color:var(--text-secondary)">10/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:1%;background:rgba(255,255,255,0.1);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px;color:var(--text-secondary)">2</div><div style="font-size:10px;color:var(--text-secondary)">11/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:2%;background:rgba(255,255,255,0.1);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px;color:var(--text-secondary)">3</div><div style="font-size:10px;color:var(--text-secondary)">12/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:1%;background:rgba(255,255,255,0.1);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px;color:var(--text-secondary)">1</div><div style="font-size:10px;color:var(--text-secondary)">13/4</div></div>
+        <div style="text-align:center"><div style="height:180px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:1%;background:rgba(255,255,255,0.1);border-radius:4px 4px 0 0"></div></div><div style="font-size:10px;font-weight:700;margin-top:6px;color:var(--text-secondary)">1</div><div style="font-size:10px;color:var(--text-secondary)">14/4</div></div>
+      </div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--text-secondary);line-height:1.8">
+        <div><span style="color:var(--green-bright);font-weight:600">Pico: 30/03 &mdash; 02/04</span> (558 leads em 4 dias = <strong>60% do total</strong>)</div>
+        <div><span style="color:var(--amber);font-weight:600">Queda ap&oacute;s 08/04</span>: apenas 8 leads em 6 dias &mdash; campanha pausada para o evento em 09/04.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insights de Performance -->
+  <div class="section">
+    <h2 class="section-title">Insights de Performance</h2>
+    <div class="grid-3">
+
+      <div class="insight-card" style="border-top:3px solid var(--green-bright)">
+        <div class="icon">🏆</div>
+        <h3 style="color:var(--green-bright)">Vencedor</h3>
+        <p><span class="highlight-green">AD5 dominou o leil&atilde;o.</span> Sozinho trouxe <strong>389 leads</strong> (42% do total &uacute;nico) com CPL de <strong>R$3,58</strong> &mdash; o menor entre an&uacute;ncios de alto volume. Convers&atilde;o acima da m&eacute;dia.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="icon">🎯</div>
+        <h3>Targeting Preciso</h3>
+        <p><span class="highlight">74% dos leads t&ecirc;m 45+ anos</span> e <span class="highlight">61,2% s&atilde;o mulheres</span>. O interesse &ldquo;Professores + Educa&ccedil;&atilde;o + Matem&aacute;tica | 23-55 | BR&rdquo; entregou o avatar certo.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="icon">📊</div>
+        <h3>Aten&ccedil;&atilde;o: Duplicados</h3>
+        <p>Meta contou <strong>965 leads</strong>, mas no banco s&atilde;o <strong>930 &uacute;nicos</strong> (1.041 cadastros totais, <span class="highlight">111 duplicados</span>). CPL real = <strong>R$4,10</strong>.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="icon">🎬</div>
+        <h3>V&iacute;deo x Est&aacute;tico</h3>
+        <p>V&iacute;deo teve <span class="highlight">CTR de 3,4%</span> (vs 1,5% do est&aacute;tico) &mdash; engajou mais. Mas o est&aacute;tico converteu melhor: <strong>89%</strong> dos leads vieram de an&uacute;ncios est&aacute;ticos.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="icon">💰</div>
+        <h3>Escalabilidade</h3>
+        <p>Campanha de escala (534 leads) teve CPL <span class="highlight-green">R$3,73</span> vs R$4,75 da original. <strong>Escalar N&Atilde;O perdeu efici&ecirc;ncia</strong> &mdash; sinal de oferta forte.</p>
+      </div>
+
+      <div class="insight-card">
+        <div class="icon">⚠️</div>
+        <h3>Decl&iacute;nio P&oacute;s-Evento</h3>
+        <p>08/04 foi o &uacute;ltimo dia forte (39 leads). Ap&oacute;s o webin&aacute;rio em 09/04, cadastros ca&iacute;ram <span class="highlight">99%</span> &mdash; campanha foi pausada.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Dados extra&iacute;dos de pesquisa real + Meta Ads &middot; Abril 2026
+</footer>
+
+<script>
+(function(){
+
+  /* ── TAB SWITCHING ── */
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = this.getAttribute('data-tab');
+
+      tabs.forEach(function(t){ t.classList.remove('active') });
+      this.classList.add('active');
+
+      contents.forEach(function(c){ c.classList.remove('active') });
+      document.getElementById('tab-' + target).classList.add('active');
+
+      // re-trigger bar animations
+      setTimeout(animateBars, 50);
+    }.bind(btn));
+  });
+
+  /* ── BAR ANIMATION ── */
+  function animateBars(){
+    var activeTab = document.querySelector('.tab-content.active');
+    if(!activeTab) return;
+    var bars = activeTab.querySelectorAll('.bar-fill');
+    bars.forEach(function(bar){
+      bar.style.width = '0';
+    });
+    setTimeout(function(){
+      bars.forEach(function(bar, i){
+        setTimeout(function(){
+          bar.style.width = bar.getAttribute('data-width') + '%';
+        }, i * 60);
+      });
+    }, 30);
+  }
+
+  /* ── INITIAL ANIMATION ── */
+  animateBars();
+
+  /* ── INTERSECTION OBSERVER FOR CARDS ── */
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .insight-card, .segment-card, .summary-card, .contradiction, .split-panel').forEach(function(el){
+    el.classList.add('animate-in');
+    observer.observe(el);
+  });
+
+  /* ── Trigger visible for items already in viewport ── */
+  setTimeout(function(){
+    document.querySelectorAll('.animate-in').forEach(function(el){
+      var rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight){
+        el.classList.add('visible');
+      }
+    });
+  }, 100);
+
+})();
+</script>
+</body>
+</html>
